@@ -1,0 +1,80 @@
+﻿@model Online_Quiz.Models.Quiz
+@{
+    ViewData["Title"] = "Take Quiz";
+}
+
+<h2>@Model.Title</h2>
+
+<p>Time Remaining: <span id="timer">@ViewBag.TimeLimit</span> seconds</p>
+
+<form id="quizForm" method="post" asp-action="SubmitQuiz">
+    <input type="hidden" name="quizId" value="@Model.Id" />
+
+    @foreach (var q in Model.Questions)
+    {
+        <div class="card mb-3 shadow-sm p-3 rounded">
+            <p><strong>@q.Text</strong></p>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="answers[@q.Id]" value="A" id="q@q.Id-A">
+                <label class="form-check-label" for="q@q.Id-A">@q.OptionA</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="answers[@q.Id]" value="B" id="q@q.Id-B">
+                <label class="form-check-label" for="q@q.Id-B">@q.OptionB</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="answers[@q.Id]" value="C" id="q@q.Id-C">
+                <label class="form-check-label" for="q@q.Id-C">@q.OptionC</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="answers[@q.Id]" value="D" id="q@q.Id-D">
+                <label class="form-check-label" for="q@q.Id-D">@q.OptionD</label>
+            </div>
+        </div>
+    }
+
+    <button type="submit" class="btn btn-success w-100">Submit Quiz</button>
+</form>
+
+@section Scripts {
+    <script>
+        const quizForm = document.getElementById('quizForm');
+        let timeRemaining = parseInt(document.getElementById('timer').innerText);
+        const timerDisplay = document.getElementById('timer');
+
+        // Countdown timer
+        const countdown = setInterval(() => {
+            timeRemaining--;
+            if (timeRemaining >= 0) {
+                timerDisplay.innerText = timeRemaining;
+            }
+        }, 1000);
+
+        // Auto-submit when time runs out
+        setTimeout(() => {
+            clearInterval(countdown);
+            alert("Time's up! The quiz will be submitted automatically.");
+            quizForm.submit();
+        }, timeRemaining * 1000);
+
+        // Warn user if they try to leave the page
+        window.addEventListener('beforeunload', function (e) {
+            e.preventDefault();
+            e.returnValue = "You have not submitted the quiz yet. Leaving will lose your progress!";
+        });
+
+        // Prevent back button
+        history.pushState(null, null, location.href);
+        window.addEventListener('popstate', function () {
+            history.pushState(null, null, location.href);
+            alert("You cannot go back while the quiz is in progress!");
+        });
+
+        // Remove warning after submitting
+        quizForm.addEventListener('submit', function () {
+            window.removeEventListener('beforeunload', function () {});
+        });
+    </script>
+}
+
+}

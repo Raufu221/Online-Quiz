@@ -1,0 +1,43 @@
+﻿@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "My Quiz Results";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">My Quiz Results</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">You haven't taken any quizzes yet.</div>
+    }
+    else
+    {
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Quiz Title</th>
+                    <th>Score</th>
+                    <th>Total Questions</th>
+                    <th>Percentage</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var result in Model)
+                {
+                    var percentage = ((decimal)result.TotalScore / result.TotalQuestions) * 100;
+                    <tr>
+                        <td>@result.Quiz.Title</td>
+                        <td>@result.TotalScore</td>
+                        <td>@result.TotalQuestions</td>
+                        <td>@percentage.ToString("0.##") %</td>
+                        <td>
+                            <a asp-action="Result" asp-route-quizId="@result.Quiz.Id" class="btn btn-sm btn-info">View Details</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    <a asp-action="Dashboard" class="btn btn-primary mt-3">Back to Dashboard</a>
+</div>

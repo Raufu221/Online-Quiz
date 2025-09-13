@@ -1,0 +1,48 @@
+﻿@model IEnumerable<Online_Quiz.Models.Student>
+@{
+    ViewData["Title"] = "Manage Students";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">Manage Students</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <table class="table table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int counter = 1;
+            }
+            @foreach (var student in Model)
+            {
+                <tr>
+                    <td>@counter</td>
+                    <td>@student.Name</td>
+                    <td>@student.Email</td>
+                    <td>@(student.IsActive ? "Active" : "Blocked")</td>
+                    <td>
+                        <form asp-action="ToggleStudentAccess" method="post">
+                            <input type="hidden" name="studentId" value="@student.Id" />
+                            <button type="submit" class="btn btn-sm @(student.IsActive ? "btn-danger" : "btn-success")">
+                                @(student.IsActive ? "Block" : "Unblock")
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                counter++;
+            }
+        </tbody>
+    </table>
+</div>

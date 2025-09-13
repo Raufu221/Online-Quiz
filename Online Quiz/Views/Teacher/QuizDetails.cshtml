@@ -1,0 +1,53 @@
+﻿@model Online_Quiz.Models.Quiz
+@{
+    ViewData["Title"] = "Quiz Details";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+        <h3 class="text-primary">@Model.Title</h3>
+        <p>@Model.Description</p>
+        <p><strong>Time Limit:</strong> @Model.TimeLimitMinutes minutes</p>
+        <p><strong>Total Questions:</strong> @Model.Questions.Count</p>
+
+        <a asp-action="AddQuestions" asp-route-quizId="@Model.Id" class="btn btn-success mb-3">
+            ➕ Add Question
+        </a>
+
+        <h5 class="mt-4">Questions</h5>
+
+        @if (Model.Questions.Any())
+        {
+            <ul class="list-group">
+                @foreach (var q in Model.Questions)
+                {
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>@q.Text</strong>
+                                <br />
+                                A) @q.OptionA <br />
+                                B) @q.OptionB <br />
+                                C) @q.OptionC <br />
+                                D) @q.OptionD <br />
+                                <span class="text-success">Correct: @q.CorrectOption</span>
+                            </div>
+                            <div>
+                                <a asp-action="EditQuestion" asp-route-id="@q.Id" class="btn btn-sm btn-warning">✏️ Edit</a>
+                                <form asp-action="DeleteQuestion" asp-route-id="@q.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this question?');">🗑 Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted">No questions added yet.</p>
+        }
+
+        <a asp-action="Dashboard" class="btn btn-secondary mt-3">⬅ Back to Dashboard</a>
+    </div>
+</div>

@@ -1,0 +1,36 @@
+﻿@model Online_Quiz.Models.Quiz
+@{
+    ViewData["Title"] = "Create Quiz";
+}
+
+<div class="d-flex justify-content-center mt-5">
+    <div class="card shadow-lg p-4 rounded-4" style="width: 500px;">
+        <h3 class="text-center text-success mb-4">Create New Quiz</h3>
+
+        <form asp-action="CreateQuiz" method="post">
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" placeholder="Quiz Title" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <textarea asp-for="Description" class="form-control" placeholder="Quiz Description"></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="TimeLimitMinutes" class="form-label"></label>
+                <input asp-for="TimeLimitMinutes" type="number" class="form-control" value="10" />
+                <span asp-validation-for="TimeLimitMinutes" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Create Quiz</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

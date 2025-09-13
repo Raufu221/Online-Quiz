@@ -1,0 +1,59 @@
+﻿@model IEnumerable<Online_Quiz.Models.Quiz>
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">Available Quizzes</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <a asp-action="TakenQuizzes" class="btn btn-info mb-3">My Results / Taken Quizzes</a>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Quiz Title</th>
+                <th>Questions</th>
+                <th>Time Limit (min)</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var quiz in Model)
+            {
+                var takenIds = ViewBag.TakenQuizIds as List<int>;
+                bool isTaken = takenIds != null && takenIds.Contains(quiz.Id);
+                <tr>
+                    <td>@quiz.Title</td>
+                    <td>@quiz.Questions.Count</td>
+                    <td>@quiz.TimeLimitMinutes</td>
+                    <td>
+                        @if (isTaken)
+                        {
+                            <span class="badge bg-success">Taken</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Available</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!isTaken)
+                        {
+                            <a asp-action="TakeQuiz" asp-route-quizId="@quiz.Id" class="btn btn-sm btn-primary">Take Quiz</a>
+                        }
+                        else
+                        {
+                            <button class="btn btn-sm btn-secondary" disabled>Taken</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

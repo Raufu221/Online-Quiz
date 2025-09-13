@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Online_Quiz.Models.Quiz>
+@{
+    ViewData["Title"] = "Teacher Dashboard";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">Teacher Dashboard</h2>
+
+    <a asp-action="CreateQuiz" class="btn btn-success mb-4">Create New Quiz</a>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <table class="table table-striped table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Quiz Title</th>
+                <th>Questions</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var quiz in Model)
+            {
+                <tr>
+                    <td>@quiz.Title</td>
+                    <td>@quiz.Questions.Count</td>
+                    <td>@quiz.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>
+                        <a asp-action="QuizDetails" asp-route-quizId="@quiz.Id" class="btn btn-sm btn-info text-white">Details</a>
+                        <a asp-action="EditQuiz" asp-route-quizId="@quiz.Id" class="btn btn-sm btn-primary">Edit</a>
+                        <form asp-action="DeleteQuiz" asp-route-quizId="@quiz.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</button>
+                        </form>
+                        <a asp-action="StudentPerformance" asp-route-quizId="@quiz.Id" class="btn btn-sm btn-warning text-white">Performance</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

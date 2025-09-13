@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Online_Quiz.Models.ViewModels.StudentPerformanceViewModel>
+@{
+    ViewData["Title"] = "Student Performance";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">Performance Analysis: @ViewBag.QuizTitle</h2>
+
+    <table class="table table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Student Name</th>
+                <th>Score</th>
+                <th>Total Questions</th>
+                <th>Max Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int counter = 1;
+            }
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@counter</td>
+                    <td>@s.StudentName</td>
+                    <td>@s.TotalScore</td>
+                    <td>@s.TotalQuestions</td>
+                    <td>@s.MaxScore</td>
+                </tr>
+                counter++;
+            }
+        </tbody>
+    </table>
+</div>
