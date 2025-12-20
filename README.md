@@ -65,6 +65,4 @@ Since this project uses a SQL database, please follow these steps to set it up:
 <img width="757" height="801" alt="image" src="https://github.com/user-attachments/assets/02d87bd3-b2f6-4f9f-b1fe-d8540d6a640d" />
 <img width="686" height="744" alt="image" src="https://github.com/user-attachments/assets/d407bbea-e39d-4fb4-8c10-d706488c2abb" />
 
-## 📸 Screenshots
 
-*(You can drag and drop screenshots of your Dashboard here later!)*
